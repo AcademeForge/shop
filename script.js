@@ -1,7 +1,6 @@
-"use strict";
-/* AF Bazzar — script.js (loaded in <head>; theme is applied instantly to avoid a flash) */
 
-/* ======= CONFIG: set this to your deployed edge function URL ======= */
+
+
 const API_URL = "https://nltmolhlwgsrxadknzzq.supabase.co/functions/v1/af-api";
 
 /* ---------- theme: light | system | dark ---------- */
@@ -56,11 +55,16 @@ async function raw(action, params, token) {
 async function api(action, params = {}, retry = true) {
   try { return await raw(action, params, S.session?.access_token); }
   catch (e) {
-    if (e.status === 401 && retry && S.session?.refresh_token) {
-      try { const r = await raw("refresh", { refresh_token: S.session.refresh_token }); S.session = r.session; save(); return await api(action, params, false); }
-      catch { clearAuth(); }
-    } else if (e.status === 401) clearAuth();
-    throw e;
+    if (e.status !== 401) throw e;
+    if (!retry || !S.session?.refresh_token) { clearAuth(); throw e; }
+    try {
+      const r = await raw("refresh", { refresh_token: S.session.refresh_token });
+      S.session = r.session; save();
+    } catch (err) {
+      if (err.status >= 400 && err.status < 500) clearAuth();
+      throw err;
+    }
+    return api(action, params, false);
   }
 }
 function clearAuth() { S.session = S.user = null; S.wish = new Set(); S.cart = EMPTY_CART(); save(); paintNav(); paintProducts(); }
@@ -84,12 +88,21 @@ function paintNav() {
   $("#barTxt").textContent = S.cart.count ? `🛒 ${S.cart.count} item(s) in cart — ${inr(S.cart.totals.total)}` : "🛒 Cart is empty — add some stationery";
 }
 function bumpCart() { const p = $(".cart-pill"); p.classList.remove("bump"); void p.offsetWidth; p.classList.add("bump"); }
+function closeMenu() { $("#links").classList.remove("open"); $("#burger").setAttribute("aria-expanded", "false"); }
 
 /* ---------- products ---------- */
+let loadSeq = 0;
 async function loadProducts() {
+  const seq = ++loadSeq;
   $("#grid").innerHTML = '<div class="skel"></div>'.repeat(6);
-  try { S.products = await raw("products", { category: S.cat, sort: S.sort, search: S.search }); }
-  catch (e) { $("#grid").innerHTML = `<p class="empty">${esc(e.message)}</p>`; return; }
+  try {
+    const list = await raw("products", { category: S.cat, sort: S.sort, search: S.search });
+    if (seq !== loadSeq) return; // a newer request has started
+    S.products = list;
+  } catch (e) {
+    if (seq === loadSeq) $("#grid").innerHTML = `<p class="empty">${esc(e.message)}</p>`;
+    return;
+  }
   paintProducts();
 }
 function card(p, i = 0) {
@@ -114,7 +127,7 @@ function detail(id) {
     <span class="cat">${esc(p.category)}</span><h2>${esc(p.name)}</h2>
     <p class="rate">⭐ ${Number(p.rating_avg).toFixed(1)} (${p.rating_count} reviews)</p>
     <p class="note">${esc(p.description)}</p>
-    <p class="price"><b>${inr(p.price)}</b><s>${inr(p.mrp)}</s><em>${p.discount_pct}% off</em></p>
+    <p class="price"><b>${inr(p.price)}</b><s>${inr(p.mrp)}</s>${p.discount_pct > 0 ? `<em>${p.discount_pct}% off</em>` : ""}</p>
     <p class="note">${p.stock < 1 ? "Out of stock" : p.stock < 10 ? "Only " + p.stock + " left!" : "In stock"}</p>
     <button class="btn" data-add="${p.id}" ${p.stock < 1 ? "disabled" : ""}>Add to Cart 🛒</button>`);
 }
@@ -135,6 +148,7 @@ async function setQty(id, qty) {
 async function openCart() {
   if (needLogin()) return;
   await loadCart();
+  if (needLogin()) return; // session may have expired
   const c = S.cart, t = c.totals;
   let coupons = []; try { coupons = await raw("coupons", {}); } catch { /* optional */ }
   const rows = c.items.map((i) => `<div class="row"><img src="${esc(i.image_url)}" alt=""><div class="grow"><b>${esc(i.name)}</b><br>${inr(i.price)}</div>
@@ -156,6 +170,7 @@ async function openCart() {
 async function openCheckout() {
   if (needLogin()) return;
   await loadCart();
+  if (needLogin()) return; // session may have expired
   if (!S.cart.items.length) { toast("Your cart is empty"); return; }
   const u = S.user || {};
   openModal(`<h2>✨ Checkout</h2><p class="note">Enter delivery details</p>
@@ -233,9 +248,9 @@ function openAuth() {
     <p class="msg" id="aMsg"></p><button class="btn" id="authGo">${authMode === "login" ? "Login ✨" : "Create Account ✨"}</button>`);
 }
 async function submitAuth() {
-  const b = $("#authGo"); if (!b) return; b.disabled = true;
+  const b = $("#authGo"); if (!b || b.disabled) return; b.disabled = true;
   try {
-    const d = await raw(authMode === "login" ? "login" : "register", { email: $("#aEmail").value, password: $("#aPass").value, name: $("#aName")?.value });
+    const d = await raw(authMode === "login" ? "login" : "register", { email: $("#aEmail").value.trim(), password: $("#aPass").value, name: $("#aName")?.value.trim() });
     S.session = d.session; S.user = d.user; save(); closeModal(); toast("Welcome, " + d.user.name + " 💖");
     await Promise.all([loadCart(), api("wishlist_get").then((l) => { S.wish = new Set(l.map((p) => p.id)); }).catch(() => {})]);
     paintProducts();
@@ -250,7 +265,7 @@ function countUp(el) {
   (function tick(now) { const p = Math.min((now - t0) / dur, 1); el.textContent = fmt(target * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); })(t0);
 }
 function initObservers() {
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.1 });
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0 });
   document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
   const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { countUp(e.target); so.unobserve(e.target); } }), { threshold: 0.6 });
   document.querySelectorAll("[data-count]").forEach((el) => so.observe(el));
@@ -287,23 +302,27 @@ document.addEventListener("DOMContentLoaded", () => {
   $("#modal").addEventListener("click", (e) => { if (e.target.id === "modal" || e.target.closest("[data-close]")) closeModal(); });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") closeModal();
-    if (e.key === "Enter" && e.target.id === "aPass") submitAuth();
+    if (e.key === "Enter" && (e.target.id === "aPass" || e.target.id === "aEmail")) submitAuth();
   });
-  $("#burger").onclick = () => { const o = $("#links").classList.toggle("open"); $("#burger").setAttribute("aria-expanded", o); };
+  $("#burger").onclick = () => { const o = $("#links").classList.toggle("open"); $("#burger").setAttribute("aria-expanded", String(o)); };
 
   document.addEventListener("click", (e) => {
-    const t = e.target.closest("button,img,[data-act],[data-cat],[data-cs],[data-copy],[data-focus]"); if (!t) return;
+    const t = e.target.closest("button,a,img,[data-act],[data-cat],[data-cs],[data-copy],[data-focus]"); if (!t) return;
     const d = t.dataset;
     if (d.themeSet) { try { localStorage.setItem(THEME_KEY, d.themeSet); } catch { /* ignore */ } applyTheme(d.themeSet); return; }
-    if (t.tagName === "A") { if (t.getAttribute("href") === "#") e.preventDefault(); }
+    // stop placeholder links (bare "#" or full URL ending in "#") from jumping/reloading
+    if (t.tagName === "A" && t.getAttribute("href")?.endsWith("#")) e.preventDefault();
     if (d.act) {
       const a = { cart: openCart, checkout: openCheckout, orders: openOrders, wish: openWish, login: openAuth }[d.act];
-      $("#links").classList.remove("open"); $("#burger").setAttribute("aria-expanded", "false"); a?.();
+      closeMenu(); a?.();
     }
     else if (d.cs) toast(d.cs + " — coming soon 🚀");
     else if (d.copy) { (navigator.clipboard?.writeText(d.copy) ?? Promise.reject()).then(() => toast("Copied " + d.copy + " ✅"), () => toast("Your code: " + d.copy)); }
-    else if (d.focus) { $("#shop").scrollIntoView({ behavior: "smooth" }); setTimeout(() => $("#q").focus({ preventScroll: true }), 400); $("#q").scrollIntoView({ block: "center", behavior: "smooth" }); }
-    else if (d.cat) { $("#links").classList.remove("open"); $("#burger").setAttribute("aria-expanded", "false"); $("#goal").value = ""; S.cat = d.cat; S.search = ""; $("#q").value = ""; loadProducts(); }
+    else if (d.focus) { closeMenu(); $("#q").scrollIntoView({ block: "center", behavior: "smooth" }); setTimeout(() => $("#q").focus({ preventScroll: true }), 400); }
+    else if (d.cat) {
+      closeMenu(); S.cat = d.cat; S.search = ""; $("#q").value = ""; loadProducts();
+      if (t.tagName === "A") { e.preventDefault(); $("#shop").scrollIntoView({ behavior: "smooth" }); }
+    }
     else if (d.add) addToCart(+d.add);
     else if (d.wish) { toggleWish(+d.wish, "reopen" in d); t.classList.add("pop"); }
     else if (d.detail) detail(+d.detail);
@@ -317,7 +336,6 @@ document.addEventListener("DOMContentLoaded", () => {
     else if (t.id === "logout") logout();
   });
   $("#searchForm").addEventListener("submit", (e) => { e.preventDefault(); S.search = $("#q").value.trim(); loadProducts().then(() => $("#shop").scrollIntoView({ behavior: "smooth" })); });
-  $("#goal").onchange = (e) => { if (!e.target.value) return; S.cat = e.target.value; S.search = ""; $("#q").value = ""; loadProducts().then(() => $("#shop").scrollIntoView({ behavior: "smooth" })); };
   $("#sort").onchange = (e) => { S.sort = e.target.value; loadProducts(); };
 
   initObservers(); initScroll(); initTilt(); paintNav();
