@@ -2,12 +2,12 @@
 /* AF Bazzar — script.js (loaded in <head>; theme is applied instantly to avoid a flash) */
 
 /* ======= CONFIG: set this to your deployed edge function URL ======= */
-const API_URL = "https://nltmolhlwgsrxadknzzq.supabase.co/functions/v1/af-api";
+const API_URL = "https://YOUR-PROJECT-REF.supabase.co/functions/v1/af-api";
 
 /* ---------- theme: light | system | dark ---------- */
 const THEME_KEY = "af_theme";
 const darkMQ = window.matchMedia("(prefers-color-scheme: dark)");
-const getThemePref = () => { try { const v = localStorage.getItem(THEME_KEY); if (v === "light" || v === "dark" || v === "system") return v; } catch { /* ignore */ } return "system"; };
+const getThemePref = () => { try { const v = localStorage.getItem(THEME_KEY); if (v === "light" || v === "dark" || v === "system") return v; } catch { /* ignore */ } return "dark"; };
 function applyTheme(pref) {
   const t = pref === "system" ? (darkMQ.matches ? "dark" : "light") : pref, r = document.documentElement;
   r.dataset.theme = t; r.dataset.themePref = pref; r.style.colorScheme = t;
@@ -24,7 +24,7 @@ document.addEventListener("error", (e) => {
 const CATS = ["all", "Pens", "Pencils", "Notebooks", "Erasers", "Sharpeners", "Scales"];
 const PAYS = ["Cash on Delivery", "UPI (GPay / PhonePe / Paytm)", "Credit / Debit Card"];
 const STEPS = ["Confirmed", "Packed", "Shipped", "Delivered"];
-const FALLBACK = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="400" height="400" fill="#e0e7ff"/><text x="200" y="230" font-size="120" text-anchor="middle">✏️</text></svg>');
+const FALLBACK = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="400" height="400" fill="#e5efe8"/><text x="200" y="230" font-size="120" text-anchor="middle">✏️</text></svg>');
 const EMPTY_CART = () => ({ items: [], totals: { subtotal: 0, discount: 0, delivery: 0, total: 0 }, count: 0 });
 
 const $ = (s) => document.querySelector(s);
@@ -183,7 +183,7 @@ async function placeOrder() {
 }
 function confetti() {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const cols = ["#4f46e5", "#ec4899", "#f59e0b", "#06b6d4", "#22c55e", "#a855f7"], frag = document.createDocumentFragment();
+  const cols = ["#22c55e", "#4ade80", "#16a34a", "#86efac", "#ffffff", "#15803d"], frag = document.createDocumentFragment();
   for (let i = 0; i < 70; i++) {
     const s = document.createElement("i"), x = Math.random() * 100, dur = 1.8 + Math.random() * 1.6;
     s.style.cssText = `position:fixed;top:-12px;left:${x}vw;width:${6 + Math.random() * 6}px;height:${8 + Math.random() * 8}px;background:${cols[i % cols.length]};z-index:500;border-radius:2px;pointer-events:none`;
@@ -292,7 +292,7 @@ document.addEventListener("DOMContentLoaded", () => {
   $("#burger").onclick = () => { const o = $("#links").classList.toggle("open"); $("#burger").setAttribute("aria-expanded", o); };
 
   document.addEventListener("click", (e) => {
-    const t = e.target.closest("button,img,[data-act],[data-cat],[data-cs]"); if (!t) return;
+    const t = e.target.closest("button,img,[data-act],[data-cat],[data-cs],[data-copy],[data-focus]"); if (!t) return;
     const d = t.dataset;
     if (d.themeSet) { try { localStorage.setItem(THEME_KEY, d.themeSet); } catch { /* ignore */ } applyTheme(d.themeSet); return; }
     if (t.tagName === "A") { if (t.getAttribute("href") === "#") e.preventDefault(); }
@@ -301,7 +301,9 @@ document.addEventListener("DOMContentLoaded", () => {
       $("#links").classList.remove("open"); $("#burger").setAttribute("aria-expanded", "false"); a?.();
     }
     else if (d.cs) toast(d.cs + " — coming soon 🚀");
-    else if (d.cat) { S.cat = d.cat; S.search = ""; $("#q").value = ""; loadProducts(); }
+    else if (d.copy) { (navigator.clipboard?.writeText(d.copy) ?? Promise.reject()).then(() => toast("Copied " + d.copy + " ✅"), () => toast("Your code: " + d.copy)); }
+    else if (d.focus) { $("#shop").scrollIntoView({ behavior: "smooth" }); setTimeout(() => $("#q").focus({ preventScroll: true }), 400); $("#q").scrollIntoView({ block: "center", behavior: "smooth" }); }
+    else if (d.cat) { $("#links").classList.remove("open"); $("#burger").setAttribute("aria-expanded", "false"); $("#goal").value = ""; S.cat = d.cat; S.search = ""; $("#q").value = ""; loadProducts(); }
     else if (d.add) addToCart(+d.add);
     else if (d.wish) { toggleWish(+d.wish, "reopen" in d); t.classList.add("pop"); }
     else if (d.detail) detail(+d.detail);
@@ -315,6 +317,7 @@ document.addEventListener("DOMContentLoaded", () => {
     else if (t.id === "logout") logout();
   });
   $("#searchForm").addEventListener("submit", (e) => { e.preventDefault(); S.search = $("#q").value.trim(); loadProducts().then(() => $("#shop").scrollIntoView({ behavior: "smooth" })); });
+  $("#goal").onchange = (e) => { if (!e.target.value) return; S.cat = e.target.value; S.search = ""; $("#q").value = ""; loadProducts().then(() => $("#shop").scrollIntoView({ behavior: "smooth" })); };
   $("#sort").onchange = (e) => { S.sort = e.target.value; loadProducts(); };
 
   initObservers(); initScroll(); initTilt(); paintNav();
