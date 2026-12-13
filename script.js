@@ -2,7 +2,7 @@
 /* AF Bazzar — script.js (loaded in <head>; theme is applied instantly to avoid a flash) */
 
 /* ======= CONFIG: set this to your deployed edge function URL ======= */
-const API_URL = "https://YOUR-PROJECT-REF.supabase.co/functions/v1/af-api";
+const API_URL = "https://nltmolhlwgsrxadknzzq.supabase.co/functions/v1/af-api";
 
 /* ---------- theme: light | system | dark ---------- */
 const THEME_KEY = "af_theme";
