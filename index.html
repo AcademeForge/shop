@@ -6,75 +6,75 @@
 <meta name="description" content="AF Bazzar by AcademeForge — pens, pencils, notebooks, erasers, sharpeners and scales delivered across India.">
 <title>AF Bazzar - AcademeForge Stationery Store ✏️</title>
 <link rel="icon" href="https://academeforge.in/IMG/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="style.css">
 <script src="script.js"></script>
 </head>
 <body>
 <div class="progress" id="progress" aria-hidden="true"></div>
 
-<div class="topbar" aria-label="Announcements">
-  <div class="topbar-track">
-    <span>🚚 Free delivery above ₹299</span><span>✨ Use code STUDY10 for 10% off</span><span>📚 Back-to-school stationery sale</span><span>💳 COD · UPI · Cards</span>
-    <span>🚚 Free delivery above ₹299</span><span>✨ Use code STUDY10 for 10% off</span><span>📚 Back-to-school stationery sale</span><span>💳 COD · UPI · Cards</span>
-  </div>
-</div>
+<div class="topbar"><div class="wrap">
+  <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><span>Free delivery above ₹299 <span class="long">· Student coupons live — use code <b>STUDY10</b></span></span></p>
+  <a href="#" data-act="orders">Track Order →</a>
+</div></div>
+<div class="notice">🎉 <b>AF Bazzar is live</b> — pens, pencils, notebooks, erasers, sharpeners &amp; scales, delivered across India.</div>
 
-<nav class="nav" id="nav">
-  <a href="#home" class="logo" aria-label="AF Bazzar home">
-    <span class="logo-badge"><img class="brand-img" src="https://academeforge.in/IMG/logo.png" alt="AcademeForge logo" height="40"></span>
-    <span class="logo-text">AF <b>Bazzar</b></span>
-  </a>
+<nav class="nav" id="nav"><div class="nav-in">
+  <a href="#home" class="logo" aria-label="AF Bazzar home"><span class="logo-badge"><img class="brand-img" src="https://academeforge.in/IMG/logo.png" alt="AcademeForge logo" height="38"></span><span class="logo-text"><b>AF <em>Bazzar</em></b><small>By AcademeForge · Shop beyond the classroom</small></span></a>
   <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="links"><span></span><span></span><span></span></button>
   <div class="nav-links" id="links">
-    <a href="#home">Home</a><a href="#shop">Shop</a>
-    <div class="theme-switch" role="radiogroup" aria-label="Colour theme">
-      <span class="ts-thumb" aria-hidden="true"></span>
-      <button role="radio" data-theme-set="light" aria-label="Light theme" title="Light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
-      <button role="radio" data-theme-set="system" aria-label="System theme" title="System"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button>
-      <button role="radio" data-theme-set="dark" aria-label="Dark theme" title="Dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <div class="nav-center">
+      <div class="dd"><button type="button" aria-haspopup="true">Shop <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="dd-menu"><a href="#shop" data-cat="all">All Products</a><a href="#shop" data-cat="Pens">Pens</a><a href="#shop" data-cat="Pencils">Pencils</a><a href="#shop" data-cat="Notebooks">Notebooks</a><a href="#shop" data-cat="Erasers">Erasers</a><a href="#shop" data-cat="Sharpeners">Sharpeners</a><a href="#shop" data-cat="Scales">Scales</a></div></div>
+      <a href="#offers">Offers</a>
+      <a href="#" data-act="orders">Track Order</a>
+      <a href="#footer-help">Help</a>
     </div>
-    <button class="nb" data-act="wish">❤️ Wishlist <span class="badge" id="wishN">0</span></button>
-    <button class="nb" data-act="orders">📦 Orders</button>
-    <button class="nb nb-login" id="loginBtn" data-act="login">Login</button>
-    <button class="cart-pill" data-act="cart" aria-label="Open cart">🛒 <span id="cartN">0</span> <i>|</i> ₹<span id="cartT">0</span></button>
+    <div class="nav-right">
+      <div class="theme-switch" role="radiogroup" aria-label="Colour theme"><span class="ts-thumb" aria-hidden="true"></span>
+        <button role="radio" data-theme-set="light" aria-label="Light theme" title="Light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+        <button role="radio" data-theme-set="system" aria-label="System theme" title="System"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button>
+        <button role="radio" data-theme-set="dark" aria-label="Dark theme" title="Dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      </div>
+      <button class="icon-btn" data-focus="search" aria-label="Search products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+      <button class="nb" data-act="wish">Wishlist <span class="badge" id="wishN">0</span></button>
+      <button class="nb" id="loginBtn" data-act="login">Login</button>
+      <button class="cart-pill" data-act="cart" aria-label="Open cart">Cart <span id="cartN">0</span> <i>|</i> ₹<span id="cartT">0</span></button>
+    </div>
   </div>
-</nav>
+</div></nav>
 
 <header class="hero" id="home">
-  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="float-layer" aria-hidden="true">
-    <span style="--x:8%;--y:22%;--d:0s">✏️</span><span style="--x:88%;--y:18%;--d:1.2s">📏</span><span style="--x:14%;--y:70%;--d:2.1s">📓</span>
-    <span style="--x:84%;--y:66%;--d:.6s">🖊️</span><span style="--x:50%;--y:8%;--d:1.8s">📐</span><span style="--x:93%;--y:42%;--d:2.7s">🧽</span><span style="--x:4%;--y:46%;--d:3.2s">✂️</span>
+  <h1>India's Stationery &amp; <span class="grad">Study Essentials</span> Store</h1>
+  <p class="hero-sub">AF Bazzar by AcademeForge brings quality pens, pencils, notebooks and more — so students can learn, create and grow beyond the classroom.</p>
+  <div class="goal-box">
+    <label for="goal">What are you here for?</label>
+    <select id="goal" aria-label="Pick a goal">
+      <option value="">Select a goal…</option>
+      <option value="Pens">Writing smoothly</option><option value="Pencils">Drawing &amp; sketching</option><option value="Notebooks">Taking notes &amp; studying</option>
+      <option value="Erasers">Fixing mistakes</option><option value="Sharpeners">Keeping a sharp point</option><option value="Scales">Measuring &amp; geometry</option><option value="all">Show me everything</option>
+    </select>
   </div>
-  <div class="hero-inner">
-    <span class="promo">✨ AF BAZZAR · BY ACADEMEFORGE</span>
-    <h1>Stationery that <span class="grad">sparks ideas</span> ✏️</h1>
-    <p class="hero-sub">Pens, pencils, notebooks, erasers, sharpeners &amp; scales — everything a student needs, delivered fast.</p>
-    <form class="search-box" id="searchForm" role="search">
-      <input id="q" placeholder="Search pen, pencil, notebook, eraser…" aria-label="Search products" maxlength="50" autocomplete="off">
-      <button type="submit">Search 🔍</button>
-    </form>
-    <div class="hero-cta"><a class="btn-hero" href="#shop">Shop Now →</a><a class="btn-hero ghost" href="#shop" data-cat="all">Browse all</a></div>
-    <div class="stats">
-      <div><b data-count="10000" data-suffix="+">0</b><span>Happy students</span></div>
-      <div><b data-count="6" data-suffix="">0</b><span>Categories</span></div>
-      <div><b data-count="45" data-suffix="" data-div="10">0</b><span>Avg rating ⭐</span></div>
-      <div><b data-count="5" data-suffix=" days" data-prefix="≤ ">0</b><span>Delivery</span></div>
-    </div>
-  </div>
+  <form class="search-box" id="searchForm" role="search">
+    <input id="q" placeholder="Or search pen, pencil, notebook, eraser…" aria-label="Search products" maxlength="50" autocomplete="off">
+    <button type="submit">Search</button>
+  </form>
+  <div class="hero-chips"><a href="#shop" data-cat="Pens">Pens</a><a href="#shop" data-cat="Pencils">Pencils</a><a href="#shop" data-cat="Notebooks">Notebooks</a><a href="#shop" data-cat="Erasers">Erasers</a><a href="#shop" data-cat="Sharpeners">Sharpeners</a><a href="#shop" data-cat="Scales">Scales</a></div>
 </header>
 
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track">
-    <span>✏️ Pencils</span><span>🖊️ Pens</span><span>📓 Notebooks</span><span>🧽 Erasers</span><span>🔧 Sharpeners</span><span>📏 Scales</span>
-    <span>✏️ Pencils</span><span>🖊️ Pens</span><span>📓 Notebooks</span><span>🧽 Erasers</span><span>🔧 Sharpeners</span><span>📏 Scales</span>
-    <span>✏️ Pencils</span><span>🖊️ Pens</span><span>📓 Notebooks</span><span>🧽 Erasers</span><span>🔧 Sharpeners</span><span>📏 Scales</span>
-  </div>
-</div>
+<div class="trust-wrap"><div class="trust">
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><p><b>Fast delivery</b><span>3–5 days across India</span></p></div>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><p><b>Quality checked</b><span>Trusted stationery</span></p></div>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><p><b>COD, UPI &amp; cards</b><span>Pay your way</span></p></div>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><path d="M7 7h.01"/></svg><p><b>Coupons &amp; offers</b><span>Save on every order</span></p></div>
+</div></div>
 
 <main>
   <section class="sec reveal" id="shop">
-    <h2>🛍️ Shop <span class="grad">Stationery</span></h2>
+    <span class="kicker">AF Bazzar Store</span>
+    <h2>Shop stationery <span class="grad">built for students</span></h2>
     <p class="sub">Browse by category. Login is needed only to add to cart or buy.</p>
     <div class="bar" id="cats" role="tablist" aria-label="Categories"></div>
     <div class="tool">
@@ -87,18 +87,29 @@
     </div>
     <div class="cards" id="grid"></div>
   </section>
+
+  <section class="offers" id="offers"><div class="sec reveal">
+    <span class="kicker">Offers</span>
+    <h2>Save more on <span class="grad">every order</span></h2>
+    <p class="sub">Tap a coupon to copy it, then apply it in your cart.</p>
+    <div class="offer-grid">
+      <button class="offer" data-copy="STUDY10"><b>STUDY10</b><span>10% off on orders above ₹199</span><small>Tap to copy</small></button>
+      <button class="offer" data-copy="FORGE20"><b>FORGE20</b><span>20% off on orders above ₹599</span><small>Tap to copy</small></button>
+      <button class="offer" data-copy="WELCOME5"><b>WELCOME5</b><span>5% off on any order</span><small>Tap to copy</small></button>
+    </div>
+  </div></section>
 </main>
 
-<div class="cartbar">
+<div class="cartbar"><div class="cartbar-in">
   <span id="barTxt">🛒 Cart is empty — add some stationery</span>
   <div class="cartbar-actions"><button class="btn2" data-act="cart">View Cart 👜</button><button class="btn" data-act="checkout">Checkout →</button></div>
-</div>
+</div></div>
 
 <footer class="site-footer">
   <div class="footer-wave" aria-hidden="true"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0 30 C240 70 480 -10 720 30 S1200 70 1440 30 V60 H0Z"/></svg></div>
   <div class="footer-wrap">
     <div class="footer-cta">
-      <div><h3>Ready to forge your best year? 🚀</h3><p>Premium stationery, student-friendly prices, doorstep delivery.</p></div>
+      <div><h3>Ready to forge your <span style="color:var(--pri)">best year?</span></h3><p>Premium stationery, student-friendly prices, doorstep delivery.</p></div>
       <div class="footer-cta-actions"><a href="#shop" class="fcta primary">Shop Now 🛍️</a><a href="#" class="fcta ghost" data-act="orders">Track Order 📦</a></div>
     </div>
     <div class="footer-trust">
@@ -109,7 +120,7 @@
     </div>
     <div class="footer-main">
       <div class="footer-col footer-brand">
-        <a class="logo" href="#home" aria-label="AF Bazzar home"><span class="logo-badge"><img class="brand-img" src="https://academeforge.in/IMG/logo.png" alt="AcademeForge logo" height="40"></span><span class="logo-text">AF <b>Bazzar</b></span></a>
+        <a href="#home" class="logo" aria-label="AF Bazzar home"><span class="logo-badge"><img class="brand-img" src="https://academeforge.in/IMG/logo.png" alt="AcademeForge logo" height="38"></span><span class="logo-text"><b>AF <em>Bazzar</em></b><small>By AcademeForge · Shop beyond the classroom</small></span></a>
         <p>The stationery store by AcademeForge. Tools that help you learn, create and ace it.</p>
         <div class="social" aria-label="Social media">
           <a href="#" data-cs="Instagram" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.4A4 4 0 1 1 12.6 8 4 4 0 0 1 16 11.4z"/><path d="M17.5 6.5h.01"/></svg></a>
@@ -123,7 +134,7 @@
         <li><a href="#shop" data-cat="Notebooks">Notebooks</a></li><li><a href="#shop" data-cat="Erasers">Erasers</a></li><li><a href="#shop" data-cat="Sharpeners">Sharpeners</a></li><li><a href="#shop" data-cat="Scales">Scales</a></li></ul></div>
       <div class="footer-col"><h4>My Account</h4><ul>
         <li><a href="#" data-act="login">Login / Sign Up</a></li><li><a href="#" data-act="orders">Track Order</a></li><li><a href="#" data-act="wish">Wishlist</a></li><li><a href="#" data-act="cart">My Cart</a></li><li><a href="#" data-act="checkout">Checkout</a></li></ul></div>
-      <div class="footer-col"><h4>Help</h4><ul>
+      <div class="footer-col" id="footer-help"><h4>Help</h4><ul>
         <li><a href="#" data-cs="Help Centre">Help Centre</a></li><li><a href="#" data-cs="Shipping">Shipping &amp; Delivery</a></li><li><a href="#" data-cs="Returns">Returns &amp; Refunds</a></li><li><a href="#" data-cs="Contact Us">Contact Us</a></li></ul></div>
       <div class="footer-col"><h4>Company</h4><ul>
         <li><a href="https://academeforge.in" target="_blank" rel="noopener">About AcademeForge</a></li><li><a href="#" data-cs="Careers">Careers</a></li><li><a href="#" data-cs="Blog">Blog</a></li><li><a href="#" data-cs="Sell With Us">Sell With Us</a></li></ul></div>
@@ -135,6 +146,9 @@
   </div>
 </footer>
 
+<a class="side-tab yt" href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a>
+<a class="side-tab app" href="https://academeforge.in" target="_blank" rel="noopener">Visit AcademeForge</a>
+<a class="float-help" href="#" data-cs="Chat support" aria-label="Chat support"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 3.3 2.7 10.7c-1 .4-1 1.4-.2 1.6l4.9 1.5 1.9 5.9c.2.6.9.8 1.4.4l2.7-2.2 4.9 3.6c.6.4 1.4.1 1.6-.6L23 4.5c.2-.9-.5-1.5-1.1-1.2zM9 13.4l9.3-5.8-7.4 6.9-.3 3.1z"/></svg></a>
 <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="box" id="box"></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
